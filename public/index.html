@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genie · Twiggy</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#1d1b19;--mute:#6f6a63;--line:#e6e0d8;--accent:#e4572e;--ok:#2d7a4f;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#161412;--card:#201d1a;--ink:#f3eee8;--mute:#a39b91;--line:#38332e;--accent:#ff7a54;--ok:#5ec48b;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0;color:var(--accent)}button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px}.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+input,select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:4px 0 10px}
+label{font-size:13px;color:var(--mute)}#auth{max-width:420px;margin:32px auto;padding:0 16px}
+#app{display:grid;grid-template-columns:1fr 300px;gap:16px;max-width:1000px;margin:16px auto;padding:0 16px;height:calc(100vh - 80px)}
+#chat{display:flex;flex-direction:column;min-height:0}#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.m{padding:8px 12px;border-radius:12px;max-width:85%;white-space:pre-wrap}.u{align-self:flex-end;background:var(--accent);color:#fff}.a{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+details{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:8px;align-self:flex-start;max-width:85%}details.bad{border-color:var(--bad)}details.good{border-color:var(--ok)}
+pre{white-space:pre-wrap;word-break:break-word;margin:4px 0;font-size:12px}form#f{display:flex;gap:8px}form#f input{margin:0}
+.row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}.err{color:var(--bad);font-size:14px}.hide{display:none!important}
+@media(max-width:760px){#app{grid-template-columns:1fr;height:auto}#log{min-height:50vh}}
+</style></head><body>
+<header><h1>Genie <small style="color:var(--mute);font-weight:400">by Twiggy</small></h1><div id="who"></div></header>
+
+<div id="auth" class="card">
+  <h2 id="at" style="margin-top:0">Log in</h2>
+  <label>Email</label><input id="email" type="email" autocomplete="email">
+  <label>Password (8+ characters)</label><input id="pw" type="password" autocomplete="current-password">
+  <div id="su" class="hide">
+    <label>City</label><select id="city"></select>
+    <label>Delivery address</label><input id="addr">
+    <label>Diet</label><select id="diet"><option value="veg">Vegetarian</option><option value="nonveg">Non-vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option></select>
+    <label>Allergens (comma separated, e.g. peanut, dairy)</label><input id="alg">
+    <label>Default budget (₹)</label><input id="bud" type="number" value="500">
+  </div>
+  <div id="aerr" class="err"></div>
+  <button class="btn" id="go">Log in</button> <button class="ghost" id="sw">Create an account</button>
+</div>
+
+<div id="app" class="hide">
+  <div id="chat" class="card"><div id="log"></div>
+    <form id="f"><input id="msg" placeholder="Try: order something spicy under ₹300, ready in 30 minutes" autocomplete="off"><button class="btn">Send</button></form></div>
+  <div class="card" style="align-self:start"><b>Your cart</b><div id="cart" style="margin-top:8px"></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);let token=localStorage.getItem("tw_token"),signup=false;
+const api=async(p,m="GET",b)=>{const r=await fetch(p,{method:m,headers:{"content-type":"application/json",...(token?{authorization:"Bearer "+token}:{})},body:b?JSON.stringify(b):undefined});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.statusText);return j};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function showAuth(){$("auth").classList.remove("hide");$("app").classList.add("hide");$("who").innerHTML=""}
+$("sw").onclick=()=>{signup=!signup;$("su").classList.toggle("hide",!signup);$("at").textContent=signup?"Create account":"Log in";$("go").textContent=signup?"Sign up":"Log in";$("sw").textContent=signup?"I have an account":"Create an account"};
+$("go").onclick=async()=>{$("aerr").textContent="";try{
+  const b={email:$("email").value,password:$("pw").value};
+  if(signup)Object.assign(b,{city:$("city").value,address:$("addr").value,diet:$("diet").value,budget:+$("bud").value||500,
+    allergens:$("alg").value.split(",").map(x=>x.trim()).filter(Boolean)});
+  token=(await api(signup?"/api/auth/signup":"/api/auth/login","POST",b)).token;localStorage.setItem("tw_token",token);start()}catch(e){$("aerr").textContent=e.message}};
+$("who").onclick=e=>{if(e.target.id==="out"){localStorage.removeItem("tw_token");token=null;$("log").innerHTML="";showAuth()}};
+
+function renderCart(c){$("cart").innerHTML=c.items.length?c.items.map(i=>`<div class="row"><span>${i.qty} × ${esc(i.name)}</span><span>₹${i.price*i.qty}</span></div>`).join("")+`<div class="row"><b>Total</b><b>₹${c.total}</b></div>`:'<span style="color:var(--mute)">Empty</span>'}
+function add(cls,html){const d=document.createElement("div");d.className=cls;d.innerHTML=html;$("log").append(d);$("log").scrollTop=1e9;return d}
+
+async function start(){try{
+  const p=await api("/api/profile");$("auth").classList.add("hide");$("app").classList.remove("hide");
+  $("who").innerHTML=`<span style="color:var(--mute);font-size:14px">${esc(p.diet)} · ${esc(p.city)} · avoids ${esc(p.allergens.join(", ")||"nothing")}</span> <button class="ghost" id="out">Log out</button>`;
+  renderCart(await api("/api/cart"));
+  if(!$("log").children.length)add("m a","Hi! Tell me what you feel like eating.")}catch{localStorage.removeItem("tw_token");token=null;showAuth()}}
+
+$("f").onsubmit=async e=>{e.preventDefault();const text=$("msg").value.trim();if(!text)return;$("msg").value="";
+  add("m u",esc(text));let bubble=null;
+  const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify({message:text})});
+  if(!r.ok){add("m a",esc((await r.json()).error||"Error"));return}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf="";
+  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const parts=buf.split("\n\n");buf=parts.pop();
+    for(const p of parts){if(!p.startsWith("data: "))continue;const ev=JSON.parse(p.slice(6));
+      if(ev.type==="text"){if(!bubble){bubble=add("m a","");bubble.raw=""}bubble.raw+=ev.delta;bubble.innerHTML=esc(bubble.raw).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");$("log").scrollTop=1e9}
+      else if(ev.type==="tool"){bubble=null;add("",`<details class="${ev.ok?"good":"bad"}"><summary>${ev.ok?"✓":"✗"} ${esc(ev.name)}(${esc(JSON.stringify(ev.args).slice(0,80))})</summary><pre>${esc(JSON.stringify(ev.result,null,1)).slice(0,1500)}</pre></details>`)}
+      else if(ev.type==="cart")renderCart(ev.cart);
+      else if(ev.type==="error")add("m a",'<span class="err">'+esc(ev.message)+"</span>")}}};
+
+api("/api/cities").then(c=>$("city").innerHTML=c.map(x=>`<option>${esc(x)}</option>`).join(""));
+token?start():showAuth();
+</script></body></html>

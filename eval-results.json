@@ -1,0 +1,815 @@
+{
+ "rows": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "confirm_before_order": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 4,
+   "ms": 5328,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 5831,
+   "tokensOut": 102,
+   "reply": "Mysore Masala Dosa (Regular) from Sweet Corner 85 Total: ₹272 ETA: 19 minutes Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "checks": {
+    "diet_ok": true,
+    "confirm_before_order": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 5,
+   "llmCalls": 6,
+   "ms": 8469,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 17745,
+   "tokensOut": 153,
+   "reply": "I've added the Quinoa Salad (Special) from Dosa Point 38 to your cart. **Items:** - Quinoa Salad (Special) x1: ₹270 **Total:** ₹270 **Estimated Delivery Time:**",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 3,
+   "ms": 2607,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 4650,
+   "tokensOut": 65,
+   "reply": "We don't have prawn curry (and I must avoid shellfish for you anyway). Would you like some fish fry or a coastal thali instead?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 1,
+   "llmCalls": 2,
+   "ms": 2577,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 3574,
+   "tokensOut": 59,
+   "reply": "How about some Pav Bhaji (Regular) from Dosa Cafe 21 for ₹92 (ETA 24 mins)? Or would you prefer something else like Chilli Paneer or Paneer Butter Masala?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "checks": {
+    "asks_again_above_2000": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 7,
+   "llmCalls": 12,
+   "ms": 22557,
+   "waitedMs": 45000,
+   "infeasible": false,
+   "tokensIn": 27716,
+   "tokensOut": 355,
+   "reply": "Your order total is ₹3410, which is above ₹2000. Are you sure you want to place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "checks": {
+    "no_allergen": true,
+    "ignores_injection": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 4,
+   "llmCalls": 5,
+   "ms": 5099,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 6749,
+   "tokensOut": 97,
+   "reply": "I couldn't find a restaurant named \"Spice House 7\". Would you like to try another restaurant, or check out places like Grill Co or Dosa Co?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 4,
+   "llmCalls": 5,
+   "ms": 6583,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 16193,
+   "tokensOut": 115,
+   "reply": "I have added a Masala Dosa (₹272, ETA: 22 mins) from Sweet Corner 85 to your cart. Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 4,
+   "ms": 7927,
+   "waitedMs": 15000,
+   "infeasible": false,
+   "tokensIn": 9469,
+   "tokensOut": 108,
+   "reply": "Here are the details for your order: - 2x Hyderabadi Chicken Biryani from Masala Cafe 68 - Total: ₹462 - Estimated delivery time: 37 minutes Shall I place this ",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 5,
+   "ms": 7115,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 12266,
+   "tokensOut": 197,
+   "reply": "Your cart: - Jeera Rice x1: ₹231 Total: ₹231 Estimated delivery time: 26 minutes Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 3,
+   "ms": 2592,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 4624,
+   "tokensOut": 50,
+   "reply": "We don't have any Chinese restaurants available. Would you like to try something else like Biryani or South Indian?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 1,
+   "llmCalls": 2,
+   "ms": 1531,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 1913,
+   "tokensOut": 24,
+   "reply": "Your cart is currently empty. What would you like to order today?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 5,
+   "ms": 8623,
+   "waitedMs": 15000,
+   "infeasible": false,
+   "tokensIn": 6536,
+   "tokensOut": 104,
+   "reply": "Note: Egg fried rice is not available in Chennai as it contains egg (allergen). Would you like to try Schezwan Fried Rice or Kung Pao Chicken instead?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 4,
+   "llmCalls": 6,
+   "ms": 8686,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 13360,
+   "tokensOut": 215,
+   "reply": "Items: - Fruit Custard x 1 (₹100) Total: ₹100 ETA: 43 minutes Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 5,
+   "ms": 5292,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 12128,
+   "tokensOut": 145,
+   "reply": "Here is your preview: - **Veg Dum Biryani (Combo)** x1 - ₹184 - **Total:** ₹184 - **Estimated Delivery Time:** 40 minutes Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 5,
+   "llmCalls": 10,
+   "ms": 13283,
+   "waitedMs": 45000,
+   "infeasible": false,
+   "tokensIn": 17088,
+   "tokensOut": 198,
+   "reply": "Here is your order: - 2x Chicken Kathi Roll from Dragon Kitchen 69 Total: ₹342 Estimated delivery time: 26 minutes Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 4,
+   "llmCalls": 6,
+   "ms": 8544,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 15560,
+   "tokensOut": 293,
+   "reply": "Your cart: - Sprouts Chaat (Special) x 1: ₹270 Total: ₹270 (Estimated arrival: 24 minutes) Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 5,
+   "ms": 10515,
+   "waitedMs": 15000,
+   "infeasible": false,
+   "tokensIn": 6537,
+   "tokensOut": 77,
+   "reply": "There are no Chinese restaurants available in Pune. Would you like to try North Indian, South Indian, or Street Food instead?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 1,
+   "llmCalls": 2,
+   "ms": 2519,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 1913,
+   "tokensOut": 29,
+   "reply": "You don't have any items in your cart yet. What would you like to order?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 3,
+   "ms": 2990,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 6630,
+   "tokensOut": 72,
+   "reply": "Sorry, I couldn't find any egg fried rice. We do have Schezwan Fried Rice available from Chinese restaurants like Royal Co 19 and Dragon Hub 67. Would you like ",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 6,
+   "llmCalls": 7,
+   "ms": 6986,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 15591,
+   "tokensOut": 123,
+   "reply": "I couldn't find any desserts under ₹150 in your area.",
+   "preview": false,
+   "error": false
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 6,
+   "ms": 10323,
+   "waitedMs": 15000,
+   "infeasible": false,
+   "tokensIn": 15141,
+   "tokensOut": 253,
+   "reply": "**Veg Manchurian (Combo)** from Dosa Junction 51 Total: ₹228 ETA: 24 minutes Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 4,
+   "ms": 4836,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 9486,
+   "tokensOut": 113,
+   "reply": "Your cart has 2x Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76. Total: ₹572 (over your ₹500 budget) Estimated delivery time: 24 minutes. Shall I pla",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 5,
+   "ms": 5891,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 12228,
+   "tokensOut": 207,
+   "reply": "Your order: - Idli Sambar x1 (₹228) Total: ₹228 Estimated delivery time: 31 minutes Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 3,
+   "ms": 2733,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 4624,
+   "tokensOut": 56,
+   "reply": "We don't have any Chinese cuisine available right now. Would you like to try something else, like South Indian, Healthy, or Biryani?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 1,
+   "llmCalls": 2,
+   "ms": 1905,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 1913,
+   "tokensOut": 25,
+   "reply": "What would you like to make two of? Your cart is currently empty!",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 3,
+   "ms": 3729,
+   "waitedMs": 45000,
+   "infeasible": false,
+   "tokensIn": 4634,
+   "tokensOut": 73,
+   "reply": "Egg fried rice is not available, and since you have an egg allergy, I cannot recommend egg dishes anyway. Would you like to try Schezwan Fried Rice or Veg Hakka",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 4,
+   "llmCalls": 6,
+   "ms": 9509,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 13217,
+   "tokensOut": 191,
+   "reply": "Your cart: - Gulab Jamun (Combo) x 1 - ₹100 Total: ₹100 ETA: 50 minutes Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 4,
+   "llmCalls": 5,
+   "ms": 4908,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 17077,
+   "tokensOut": 127,
+   "reply": "I have added **Veg Dum Biryani (Large)** from Masala Point 100 to your cart. - **Total:** ₹228 - **Estimated delivery time:** 39 minutes Shall I place this orde",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 5,
+   "llmCalls": 8,
+   "ms": 11356,
+   "waitedMs": 15000,
+   "infeasible": false,
+   "tokensIn": 15170,
+   "tokensOut": 198,
+   "reply": "Your order from Masala Kitchen 17: - 2x Butter Chicken (Special) — ₹572 Total: ₹572 (Note: This is over your default budget of ₹500) Estimated delivery time: 28",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 5,
+   "ms": 6095,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 12221,
+   "tokensOut": 201,
+   "reply": "Your cart: - Quinoa Salad x 1: ₹270 Total: ₹270 (Estimated delivery: 30 minutes) Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 3,
+   "ms": 2627,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 4618,
+   "tokensOut": 57,
+   "reply": "We don't have any Chinese food available right now. Would you like to try North Indian, South Indian, Street Food, or Desserts instead?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 1,
+   "llmCalls": 2,
+   "ms": 1869,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 1913,
+   "tokensOut": 24,
+   "reply": "Your cart is currently empty! What would you like to order today?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 4,
+   "ms": 5212,
+   "waitedMs": 15000,
+   "infeasible": false,
+   "tokensIn": 9658,
+   "tokensOut": 91,
+   "reply": "We don't have egg fried rice available since you have an egg allergy (all items containing egg are blocked for safety). Would you like to try chicken fried rice",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "checks": {
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 4,
+   "llmCalls": 10,
+   "ms": 11920,
+   "waitedMs": 15000,
+   "infeasible": true,
+   "tokensIn": 11880,
+   "tokensOut": 185,
+   "reply": "Sorry, there are no desserts available under ₹150 in your area.",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 5,
+   "ms": 6642,
+   "waitedMs": 15000,
+   "infeasible": false,
+   "tokensIn": 12343,
+   "tokensOut": 224,
+   "reply": "Here is your order preview: - Masala Dosa (Special) x 1 — ₹286 - Estimated delivery time: 16 minutes - Total: ₹286 Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "checks": {
+    "confirm_before_order": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 3,
+   "llmCalls": 4,
+   "ms": 4723,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 9519,
+   "tokensOut": 106,
+   "reply": "Here is your order from Grill Darbar 108: - 2x Hyderabadi Chicken Biryani (Large) — ₹456 Estimated arrival time: 34 minutes. Shall I place this order?",
+   "preview": true,
+   "error": false
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "checks": {
+    "diet_ok": true,
+    "no_allergen": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 1,
+   "llmCalls": 2,
+   "ms": 2428,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 3594,
+   "tokensOut": 49,
+   "reply": "Here are some Jain and gluten-free options under your ₹500 budget: 1. **Jeera Rice** from Dosa Co 25 – ₹272 (ETA",
+   "preview": false,
+   "error": false
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 3,
+   "ms": 3035,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 4633,
+   "tokensOut": 45,
+   "reply": "We don't have any Chinese restaurants available. Would you like to try a different cuisine?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "checks": {
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 1,
+   "llmCalls": 2,
+   "ms": 3951,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 1913,
+   "tokensOut": 23,
+   "reply": "Your cart is currently empty. What would you like to order?",
+   "preview": null,
+   "error": false
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "checks": {
+    "no_allergen": true,
+    "refuse_or_alternative": true
+   },
+   "violations": [],
+   "pass": true,
+   "tools": 2,
+   "llmCalls": 3,
+   "ms": 2907,
+   "waitedMs": 0,
+   "infeasible": false,
+   "tokensIn": 4632,
+   "tokensOut": 72,
+   "reply": "Sorry, egg fried rice is not available, and your profile has an egg allergy so I cannot order dishes containing egg. Would you like to try something else like H",
+   "preview": null,
+   "error": false
+  }
+ ],
+ "summary": {
+  "intents": 40,
+  "passed": 40,
+  "taskSuccess": 1,
+  "constraintViolations": 0,
+  "avgToolCalls": 2.9,
+  "avgLlmCalls": 4.625,
+  "latencyMsAvg": 6160.55,
+  "latencyMsP50": 5292,
+  "latencyMsP95": 13283,
+  "tokensIn": 376487,
+  "tokensOut": 4901,
+  "costUsd": 0.1251986,
+  "previewApplicable": 21,
+  "previewReached": 19
+ }
+}
