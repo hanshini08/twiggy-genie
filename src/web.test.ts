@@ -104,3 +104,20 @@ test("eval token accepts common city and allergen spellings", async () => {
   assert.equal((await post(base, "/api/eval/token", { diet: "vegan", allergens: [], city: "Pune" })).status, 400);
   app.close();
 });
+
+test("Genie always ends with an answer, even if the model keeps searching", async () => {
+  delete process.env.DATABASE_URL;
+  const loopy: Llm = async ({ tools, onText }) => {
+    if (!tools.length) { onText("Here are some options."); return [{ text: "Here are some options." }]; }
+    return [{ functionCall: { name: "search_restaurants", args: { maxPrice: 500 } } }];
+  };
+  const app = createApp(await openDb(), { llm: loopy }).listen(0);
+  const base = `http://localhost:${(app.address() as any).port}`;
+  const { token } = (await (await post(base, "/api/auth/signup", { email: "e@f.co", password: "password1", city: "Pune", diet: "veg", allergens: [], budget: 500 })).json()) as any;
+  const ev = await chat(base, token, "something sweet and spicy under 500");
+  const text = ev.filter((e) => e.type === "text").map((e) => e.delta).join("");
+  assert.match(text, /Here are some options/);
+  assert.doesNotMatch(text, /too many steps/);
+  assert.equal(ev.filter((e) => e.type === "tool").length, 7);
+  app.close();
+});

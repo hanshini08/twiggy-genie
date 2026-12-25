@@ -30,7 +30,7 @@ export function geminiLlm(key = process.env.GEMINI_API_KEY, model = process.env.
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] }, contents, tools: [{ functionDeclarations: decl }],
+          systemInstruction: { parts: [{ text: system }] }, contents, ...(decl.length ? { tools: [{ functionDeclarations: decl }] } : {}),
           generationConfig: { temperature: 0.2 },
         }),
       });
