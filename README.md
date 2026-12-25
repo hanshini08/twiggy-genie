@@ -2,14 +2,14 @@
 
 A food-delivery backend for six Indian cities, a remote **MCP server** that exposes it to any MCP-capable assistant, and **Genie**, Twiggy's own web chat agent that orders through the same MCP tools.
 
-- Live app and MCP endpoint: `https://YOUR-APP.onrender.com` (MCP at `/mcp`)  ← replace after deploying
+- Live app and MCP endpoint: `https://twiggy-genie-ma22.onrender.com` (MCP at `/mcp`)
 - Design notes and walkthrough answers: [ARCHITECTURE.md](ARCHITECTURE.md)
 - Eval results: [EVAL.md](EVAL.md) (run 1 kept in [EVAL-run1.md](EVAL-run1.md))
 
 ## Get a test token
 
 ```bash
-curl -X POST https://YOUR-APP.onrender.com/api/eval/token \
+curl -X POST https://twiggy-genie-ma22.onrender.com/api/eval/token \
   -H "content-type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # {"token":"..."}
