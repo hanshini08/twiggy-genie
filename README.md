@@ -19,6 +19,32 @@ curl -X POST https://twiggy-genie-ma22.onrender.com/api/eval/token \
 
 Try it with MCP Inspector (`npx @modelcontextprotocol/inspector`, transport **Streamable HTTP**, add the bearer header) or Cursor. Claude Desktop needs a bridge such as `mcp-remote` for bearer tokens.
 
+## Feature status
+
+| Item | Status |
+|---|---|
+| M1 Auth and profile | Done. Sign-up and login; profile (city, address, diet, allergens, budget) is set at sign-up. `PUT /api/profile` updates it, but there is no edit screen in the UI. Every cart and order belongs to one user. |
+| M2 Commerce API | Done. Search filters (name, cuisine, price, rating, ETA, spice; diet and allergens come from the profile), menus, carts, order lifecycle with a simulator, closed restaurants rejected. |
+| M3 MCP server | Done. 8 tools with typed schemas, per-user bearer auth, confirmation flow. Tested end to end with the official MCP TypeScript SDK client against the live server. MCP Inspector and Claude Desktop were not verified. |
+| M4 Genie agent | Done. Multi-turn edits, one clarifying question when ambiguous, preview and a "yes" before ordering. |
+| M5 Guardrails in code | Done (see below). |
+| M6 Evals | Done. 40 sample intents, results below and in EVAL.md. |
+| G1 Streaming and tool trace | Done. |
+| G2 Preference memory | Not done. |
+| G3 Live order tracking in chat | Not done (`track_order` and the simulator exist). |
+| Bonus | None. |
+
+## Test logins
+
+**Web app** (`https://twiggy-genie-ma22.onrender.com`): a demo account is set up with a Bengaluru, vegetarian profile that avoids peanuts and has a ₹500 budget.
+
+- Email: `demo@example.com`
+- Password: `demo-pass-123`
+
+You can also create your own account on the sign-up form. This is a demo account with a throwaway password; please don't reuse a real one anywhere.
+
+**MCP and API**: get a bearer token for any profile from `POST /api/eval/token` (see above).
+
 ## MCP tools
 
 All have typed input and output schemas. Tool errors come back with `isError: true` and a plain-language reason.
@@ -88,3 +114,11 @@ Things worth knowing:
 - Preference memory from past orders (G2) and live order tracking pushed into the chat (G3). `track_order` and the simulator exist; the chat does not push status updates.
 - Email verification and password reset. `open_hours` are not enforced (only `is_open`).
 - Genie's conversation state is in server memory, so a restart clears it. On Render's free plan the server sleeps when idle, so the first request after a pause is slow.
+
+## AI usage log
+
+- **Assistant used:** Claude (Anthropic), in a chat conversation, throughout the project.
+- **What it did:** proposed the architecture and wrote most of the code (service layer, MCP server, Genie agent loop, eval harness, tests) and drafted this README and ARCHITECTURE.md.
+- **What I did:** created the accounts and hosting (GitHub, Neon, Google AI Studio, Render, UptimeRobot), ran every test and eval on my own machine, deployed the app, tried the live app, and reported results and problems back. Problems found this way and fixed: Gemini rejecting tool schemas, the ₹184 dish added to a "under ₹150" request, and Genie searching eight times without answering a vague request.
+- **How it was checked:** 14 automated tests; a 40-intent eval on the real model (EVAL.md); a run against a real Postgres server; and repeated runs of a script that places an order through the live MCP server.
+- **Model inside the product:** Gemini (`gemini-3.5-flash-lite`) powers Genie.
