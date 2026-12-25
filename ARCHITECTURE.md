@@ -22,6 +22,18 @@
 - `src/evalcore.ts`, `src/eval.ts`: the eval harness.
 - Data model (`db/schema.sql`): restaurants, dishes, users, tokens (stored as SHA-256 hashes), cart_items (one cart per user), confirmations, orders. Every cart, confirmation and order row carries a `user_id`, and every query filters by it.
 
+## Data model
+
+| Table | Holds | Key points |
+|---|---|---|
+| `restaurants` | 120 restaurants from the dataset | Description text is stored but never returned by any tool |
+| `dishes` | 3,000 dishes | Diet type, Jain flag, allergens, price, prep time, spice level |
+| `users` | Accounts and profiles | Diet, allergens, city, address, budget; password stored as a scrypt hash |
+| `tokens` | Bearer tokens | Only the SHA-256 hash is stored; expire after 7 days |
+| `cart_items` | One cart per user | Primary key is (user, dish) |
+| `confirmations` | Preview records | User, cart hash, total, expiry, used-at |
+| `orders` | Placed orders | One per confirmation (unique), status moves through the lifecycle |
+
 ## The confirmation flow
 
 1. `preview_order` re-checks diet, allergens, open status and city, hashes the exact items, prices, address and coordinates, and stores a confirmation row (user, hash, total, 5-minute expiry).
